@@ -1,0 +1,32 @@
+DAY 3
+
+installation
+
+Run all the below commands on Powershell (Open Powershell as Admin)
+
+choco install virtualbox --version=7.2.6 -y---- m
+choco install vagrant --version=2.4.9 -y
+choco install git -y
+choco install corretto17jdk -y
+choco install maven -y
+choco install awscli -y
+choco install intellijidea-community -y
+choco install vscode -y
+choco install sublimetext3 -y
+
+
+
+
+Why These Tools Are Important for DevOps
+
+Tool		Purpose					Why You Need It
+
+VirtualBox	Run virtual machines			Create Linux servers on your PC
+Vagrant		Automate VM creation			Quickly build repeatable development environments
+Git		Version control				Store and collaborate on source code
+Corretto JDK 17	Java runtime and development kit	Run Java-based tools like Jenkins
+Maven		Build automation			Compile and package Java applications
+AWS CLI		Cloud management			Automate AWS tasks from the command line
+IntelliJ IDEA	Java IDE				Develop and debug Java applications
+VS Code		Code editor				Edit scripts, YAML, Dockerfiles, and configuration files
+Sublime Text	Lightweight text editor			Quickly edit text and configuration files

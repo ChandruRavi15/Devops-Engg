@@ -1,0 +1,324 @@
+  DAY 2
+
+
+1. Server
+Definition
+
+A Server is a computer that receives requests from users (clients), processes them, and sends responses back.
+
+Simple Flow
+User
+ ↓ Request
+Server
+ ↓ Response
+User
+Real-Time Example
+Swiggy
+
+When a user searches:
+
+Chicken Biryani Near Me
+
+The Swiggy server:
+
+Receives request
+Checks database
+Finds nearby restaurants
+Sends results back
+User
+ ↓
+Swiggy Server
+ ↓
+Database
+ ↓
+Restaurant List
+Interview Definition
+
+A server is a computer that provides services, data, or resources to other computers over a network.
+
+2. Physical Server
+Definition
+
+A Physical Server is an actual hardware machine with CPU, RAM, Storage, and Network components.
+
+Real-Time Example
+
+A bank may have a physical server inside its data center running banking applications.
+
+Physical Server
+      ↓
+Banking Application
+Problem
+Expensive
+Wasted resources
+Difficult to scale
+3. Virtualization
+Definition
+
+Virtualization is a technology that allows multiple Virtual Machines (VMs) to run on a single Physical Server.
+
+Before Virtualization
+1 Application
+=
+1 Physical Server
+After Virtualization
+1 Physical Server
+      ↓
+VM1
+VM2
+VM3
+VM4
+Real-Time Example
+
+A bank can run:
+
+VM1 → Banking Application
+
+VM2 → Database
+
+VM3 → Reporting Tool
+
+on one physical server.
+
+Benefits
+Cost savings
+Better resource utilization
+Easy management
+Faster server creation
+Interview Definition
+
+Virtualization is the process of creating multiple virtual machines on a single physical server using a hypervisor.
+
+4. Virtual Machine (VM)
+Definition
+
+A Virtual Machine is a software-based computer running inside a physical computer.
+
+Components of a VM
+CPU
+RAM
+Storage
+Operating System
+Real-Time Example
+Windows Laptop
+      ↓
+VirtualBox
+      ↓
+Ubuntu VM
+
+Ubuntu behaves like a separate computer.
+
+Advantages
+Easy to create
+Cost effective
+Isolation
+Easy backup and recovery
+Interview Definition
+
+A Virtual Machine is a software-based computer that runs on a physical machine using virtualization technology.
+
+5. Hypervisor
+Definition
+
+A Hypervisor is software that creates and manages Virtual Machines.
+
+Architecture
+Physical Server
+      ↓
+Hypervisor
+      ↓
+VM1 VM2 VM3
+Type 1 Hypervisor
+
+Runs directly on hardware.
+
+Examples
+VMware ESXi
+Hyper-V
+Hardware
+   ↓
+Hypervisor
+   ↓
+VMs
+Type 2 Hypervisor
+
+Runs on top of an operating system.
+
+Examples
+VirtualBox
+VMware Workstation
+Windows
+   ↓
+VirtualBox
+   ↓
+Ubuntu VM
+Interview Definition
+
+A Hypervisor is software that enables virtualization by creating and managing virtual machines.
+
+6. VirtualBox
+Definition
+
+VirtualBox is a free virtualization software used to create Virtual Machines.
+
+Why We Use It
+Learn Linux
+Practice DevOps tools
+Create test environments
+Real-Time Example
+Windows Laptop
+      ↓
+VirtualBox
+      ↓
+Ubuntu Linux VM
+7. Linux
+Definition
+
+Linux is an open-source Operating System widely used in servers and cloud environments.
+
+Examples
+Ubuntu
+CentOS
+Red Hat
+Amazon Linux
+Why Linux?
+Free
+Secure
+Stable
+Lightweight
+High Performance
+Real-Time Example
+
+Most AWS EC2 instances run Linux.
+
+Companies:
+
+Netflix
+Amazon
+Uber
+Swiggy
+Flipkart
+
+use Linux servers.
+
+Interview Definition
+
+Linux is an open-source operating system commonly used in servers, cloud computing, and DevOps environments.
+
+8. Linux Architecture
+Architecture
+User
+ ↓
+Shell
+ ↓
+Kernel
+ ↓
+Hardware
+Shell
+Definition
+
+Shell is the interface that accepts commands from users.
+
+Example
+ls
+pwd
+mkdir
+Kernel
+Definition
+
+Kernel is the core component of Linux.
+
+Responsibilities
+Memory Management
+Process Management
+Hardware Management
+Real-Time Example
+
+When you insert a USB drive:
+
+USB Device
+    ↓
+Kernel Detects
+    ↓
+Linux Accesses Device
+9. SSH (Secure Shell)
+Definition
+
+SSH is a protocol used to securely connect to remote Linux servers.
+
+Default Port
+22
+Why SSH?
+
+To manage servers remotely.
+
+Real-Time Example
+
+You are in Chennai.
+
+AWS Server is in Mumbai.
+
+Laptop
+   ↓ SSH
+AWS Server
+
+SSH helps you connect and manage the server.
+
+Interview Definition
+
+SSH is a secure network protocol used to remotely access and manage Linux servers.
+
+10. SSH Connection Command
+Syntax
+ssh username@server-ip
+Example
+ssh ubuntu@192.168.1.10
+AWS Example
+ssh -i mykey.pem ubuntu@54.23.45.10
+Explanation
+ssh          → Secure Shell
+-i           → Identity File
+mykey.pem    → Private Key
+ubuntu       → Username
+54.23.45.10  → Server IP
+11. AWS Connection
+Relation to AWS
+Physical Server
+      ↓
+Virtualization
+      ↓
+Virtual Machine
+      ↓
+Linux
+      ↓
+SSH
+      ↓
+AWS EC2
+Important Point
+
+AWS EC2 is basically a Linux Virtual Machine running inside AWS data centers.
+
+Day 2 Interview Questions
+Q1. What is a Server?
+
+A server is a computer that provides services to clients over a network.
+
+Q2. What is Virtualization?
+
+Virtualization is a technology that allows multiple virtual machines to run on a single physical server.
+
+Q3. What is a Virtual Machine?
+
+A VM is a software-based computer running on a physical machine.
+
+Q4. What is a Hypervisor?
+
+A Hypervisor is software used to create and manage virtual machines.
+
+Q5. What is SSH?
+
+SSH is a secure protocol used to connect to remote Linux servers.
+
+Q6. Why is Linux preferred in DevOps?
+
+Because it is secure, stable, lightweight, and widely used in cloud environments.

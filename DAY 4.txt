@@ -1,0 +1,250 @@
+DAY 4
+
+
+1.AWS Account setup
+2.Login Security
+3.Billing Alarm
+
+4.search for an iam and create alias
+5.add auentication code and add MFA
+go to security credentials and mfa again
+
+AWS Billing Alarm Setup (Step-by-Step)
+Prerequisites
+
+✅ AWS Account
+
+✅ IAM User with Administrator Access (or Billing Permissions)
+
+✅ A verified Email Address (this email receives the alert)
+
+Step 1: Enable Billing Alerts
+
+Important: Billing metrics are disabled by default.
+
+Go to
+AWS Console
+
+Search for
+
+Billing
+
+Click
+
+Billing and Cost Management
+Left Side Menu
+
+Click
+
+Billing Preferences
+
+You'll see
+
+Receive Billing Alerts
+
+✅ Check
+
+Receive Billing Alerts
+
+Click
+
+Save Preferences
+Step 2: Open CloudWatch
+
+Search
+
+CloudWatch
+
+Open
+
+Amazon CloudWatch
+Step 3: Create Alarm
+
+Left Menu
+
+Alarms
+
+↓
+
+All Alarms
+
+↓
+
+Click
+
+Create Alarm
+Step 4: Select Metric
+
+Click
+
+Select Metric
+
+Now navigate
+
+Billing
+
+↓
+
+Total Estimated Charge
+
+↓
+
+Select
+
+Currency = USD
+
+Check the box
+
+Click
+
+Select Metric
+Step 5: Configure Metric
+
+Keep default values
+
+Statistic
+Maximum
+Period
+6 Hours
+
+Click
+
+Next
+Step 6: Set Threshold
+
+Choose
+
+Static
+
+Whenever
+
+Total Estimated Charges
+
+is
+
+Greater Than
+
+Example
+
+1 USD
+
+or
+
+5 USD
+
+or
+
+10 USD
+
+Depending on when you want the alert.
+
+Click
+
+Next
+Step 7: Create SNS Topic
+
+Choose
+
+Create New Topic
+
+Example
+
+BillingAlarm
+
+Email
+
+yourmail@gmail.com
+
+Click
+
+Create Topic
+
+Click
+
+Next
+Step 8: Alarm Name
+
+Example
+
+AWS-Billing-Alarm
+
+Description
+
+Notify when AWS bill exceeds $1
+
+Click
+
+Next
+Step 9: Review
+
+Click
+
+Create Alarm
+
+Done ✅
+
+Step 10: Confirm Email
+
+AWS sends an email like
+
+AWS Notification - Subscription Confirmation
+
+Open it.
+
+Click
+
+Confirm Subscription
+
+Without confirming, you will not receive billing alerts.
+
+How It Works
+
+Suppose your threshold is:
+
+$5
+
+If your AWS bill becomes
+
+$5.01
+
+CloudWatch checks the billing metric and changes the alarm state to ALARM. It then publishes a notification to the SNS topic, which sends an email to your subscribed address.
+
+Example email:
+
+Subject:
+ALARM: "AWS-Billing-Alarm" in Asia Pacific (Mumbai)
+
+Reason:
+Threshold Crossed:
+AWS Charges = $5.21
+Recommended Thresholds
+Environment	Threshold
+AWS Free Tier Learning	$1
+Personal Projects	$5
+Small Projects	$10
+Production	$50 or higher
+Architecture
+AWS Services Used
+
+      AWS Billing
+            │
+            ▼
+Total Estimated Charges Metric
+            │
+            ▼
+     Amazon CloudWatch
+            │
+            ▼
+        Billing Alarm
+            │
+            ▼
+       Amazon SNS Topic
+            │
+            ▼
+      Email Notification
+Common Issues
+No Billing metrics available: Ensure Receive Billing Alerts is enabled in Billing Preferences.
+No email received: Check your inbox/spam folder and confirm the SNS subscription.
+Alarm doesn't trigger immediately: Billing metrics are updated periodically (not in real time), so there can be a delay of several hours before the alarm changes state.
+
+This setup is commonly demonstrated in AWS/DevOps training because it helps prevent unexpected charges while you're learning and testing AWS services.
