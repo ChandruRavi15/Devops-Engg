@@ -1,0 +1,553 @@
+GitHub Merge – Complete Explanation
+What is Merge?
+
+A Merge is the process of combining changes from one branch into another branch.
+
+In simple terms:
+
+Merge means bringing the completed work from a feature branch into the main branch.
+
+Why Do We Need Merge?
+
+Imagine a project where multiple developers are working at the same time.
+
+Example
+
+Developer A:
+
+Login Module
+
+Developer B:
+
+Payment Module
+
+Developer C:
+
+Search Module
+
+If everyone directly works on the Main branch:
+
+Code Conflicts
+Production Issues
+Application Instability
+
+may occur.
+
+So developers create separate branches.
+
+Main
+
+├── login
+├── payment
+└── search
+
+Each developer works independently.
+
+Once their work is completed, the branch is merged into Main.
+
+Real Company Workflow
+Step 1: Create a Feature Branch
+git checkout -b feature-login
+
+This creates a new branch called:
+
+feature-login
+Step 2: Develop the Feature
+
+Developer adds:
+
+Login Page
+Forgot Password
+OTP Verification
+Step 3: Commit Changes
+git add .
+git commit -m "Login feature completed"
+
+This saves the work in Git.
+
+Step 4: Push Branch to GitHub
+git push origin feature-login
+
+Now the branch is available on GitHub.
+
+Step 5: Create a Pull Request (PR)
+
+In GitHub:
+
+feature-login
+        ↓
+Pull Request
+        ↓
+main
+
+A Pull Request is a request to merge your code into the main branch.
+
+Step 6: Code Review
+
+Senior developers review the code.
+
+They check:
+
+Code Quality
+Security
+Standards
+Bugs
+Performance
+
+If everything looks good, they approve the Pull Request.
+
+Step 7: Merge the Branch
+
+Click:
+
+Merge Pull Request
+
+Now GitHub combines the feature branch into the main branch.
+
+Visual Example
+Before Merge
+Main
+ │
+ └── Login Branch
+        │
+        └── Login Feature
+After Merge
+Main
+ │
+ ├── Login Feature
+
+The login functionality is now part of the main application.
+
+Types of Merge
+1. Fast Forward Merge
+
+This happens when the Main branch has not changed after the feature branch was created.
+
+Example
+A ---- B ---- C
+                \
+                 D ---- E
+
+After Merge:
+
+A ---- B ---- C ---- D ---- E
+
+Git simply moves the pointer forward.
+
+No extra merge commit is created.
+
+2. Three-Way Merge
+
+This is the most common merge type in real projects.
+
+Both Main and Feature branches have new commits.
+
+Example
+A ---- B ---- C (Main)
+
+      \
+       D ---- E (Feature)
+
+After Merge:
+
+A ---- B ---- C ------- M
+
+      \              /
+       D ---- E ----
+
+M = Merge Commit
+
+Git creates a special commit to combine both histories.
+
+What is a Merge Conflict?
+
+A Merge Conflict occurs when Git cannot automatically decide which changes to keep.
+
+Example
+
+Main Branch:
+
+buttonColor = "Blue";
+
+Feature Branch:
+
+buttonColor = "Green";
+
+When Git tries to merge:
+
+Which one should I keep?
+Blue?
+Green?
+
+Git does not know.
+
+This creates a Merge Conflict.
+
+How to Resolve a Merge Conflict?
+
+Git shows:
+
+<<<<<<< HEAD
+
+buttonColor = "Blue";
+
+=======
+
+buttonColor = "Green";
+
+>>>>>>> feature-login
+
+The developer manually chooses the correct version.
+
+Example:
+
+buttonColor = "Green";
+
+Then:
+
+git add .
+git commit -m "Resolved merge conflict"
+
+Conflict resolved.
+
+Merge vs Rebase
+Merge
+
+Keeps complete history.
+
+A ---- B ---- C
+
+      \
+       D ---- E
+            \
+             M
+
+Creates a Merge Commit.
+
+Rebase
+
+Creates a cleaner history.
+
+A ---- B ---- C ---- D ---- E
+
+No Merge Commit.
+
+However, most teams use Pull Requests and Merge for safety and traceability.
+
+GitHub Merge Process in DevOps
+
+In a real DevOps project:
+
+Developer
+     ↓
+Feature Branch
+     ↓
+git push
+     ↓
+GitHub
+     ↓
+Pull Request
+     ↓
+Code Review
+     ↓
+Merge
+     ↓
+Main Branch
+     ↓
+Jenkins Pipeline
+     ↓
+Build
+     ↓
+Test
+     ↓
+Docker Image
+     ↓
+Deployment
+
+The CI/CD pipeline usually starts after the merge into the Main branch.
+
+Why Use Pull Requests Before Merge?
+
+Without Pull Request:
+
+Developer
+     ↓
+Direct Merge
+
+Risky.
+
+A bug can reach production.
+
+With Pull Request:
+
+Developer
+     ↓
+Pull Request
+     ↓
+Review
+     ↓
+Approval
+     ↓
+Merge
+
+Safer and more controlled.
+
+Interview Questions
+What is Merge?
+
+Answer:
+
+Merge is the process of combining changes from one branch into another branch, usually from a feature branch into the main branch.
+
+Why do we use Merge?
+
+Answer:
+
+Merge allows developers to work independently on separate branches and later combine their changes into the main codebase without affecting ongoing development.
+
+What is a Merge Conflict?
+
+Answer:
+
+A merge conflict occurs when Git cannot automatically combine changes because the same file or same line has been modified in different branches.
+
+What is a Pull Request?
+
+Answer:
+
+A Pull Request is a request to merge code from one branch into another branch after review and approval.
+
+Easy Way to Remember
+Create Branch
+      ↓
+Develop Feature
+      ↓
+Commit Changes
+      ↓
+Push to GitHub
+      ↓
+Create Pull Request
+      ↓
+Code Review
+      ↓
+Merge
+      ↓
+Main Branch
+      ↓
+Deployment
+
+This is the standard GitHub merge workflow followed in most software and DevOps projects.
+
+
+1. Configure Git (First Time Setup)
+git config --global user.name "Prem Kumar"
+
+Set username.
+
+git config --global user.email "prem@gmail.com"
+
+Set email.
+
+Check configuration
+
+git config --list
+2. Initialize Repository
+
+Current folder-a Git repository-a convert pannum.
+
+git init
+3. Clone Repository
+
+GitHub-la irundhu project download pannum.
+
+git clone https://github.com/user/project.git
+
+Example
+
+git clone https://github.com/premkumar/aws-project.git
+4. Check Status
+
+Current changes check panna.
+
+git status
+5. Add Files
+
+Single file
+
+git add file.txt
+
+All files
+
+git add .
+6. Commit Changes
+git commit -m "Added login feature"
+7. Push Code
+
+First push
+
+git push -u origin main
+
+Normal push
+
+git push
+8. Pull Latest Code
+git pull origin main
+
+Latest code download + merge.
+
+9. Fetch
+
+Latest changes download pannum but merge pannadhu.
+
+git fetch
+10. Check Branch
+git branch
+11. Create Branch
+git branch feature-login
+12. Switch Branch
+git checkout feature-login
+
+OR
+
+git switch feature-login
+13. Create + Switch Branch
+
+Old way
+
+git checkout -b feature-login
+
+New way
+
+git switch -c feature-login
+14. Merge Branch
+git checkout main
+git merge feature-login
+15. Delete Branch
+
+Local
+
+git branch -d feature-login
+
+Remote
+
+git push origin --delete feature-login
+16. View Commit History
+git log
+
+Short version
+
+git log --oneline
+17. Undo Last Commit
+
+Keep changes
+
+git reset --soft HEAD~1
+
+Remove changes
+
+git reset --hard HEAD~1
+18. Restore File
+git restore filename
+19. Remove File
+git rm file.txt
+20. Rename File
+git mv old.txt new.txt
+21. Show Remote Repository
+git remote -v
+22. Add Remote Repository
+git remote add origin https://github.com/user/project.git
+23. Change Remote URL
+git remote set-url origin https://github.com/user/newproject.git
+24. Remove Remote
+git remote remove origin
+25. Stash Changes
+
+Temporary save.
+
+git stash
+
+View stash
+
+git stash list
+
+Restore stash
+
+git stash pop
+26. View Differences
+git diff
+27. Show Current Branch
+git branch --show-current
+28. Create Tag
+git tag v1.0
+
+Push tag
+
+git push origin v1.0
+29. List Tags
+git tag
+30. Remove Tag
+
+Local
+
+git tag -d v1.0
+
+Remote
+
+git push origin --delete v1.0
+31. Revert Commit
+git revert <commit-id>
+32. Show Commit Details
+git show
+33. Clean Untracked Files
+git clean -fd
+34. Check Git Version
+git --version
+35. Ignore Files
+
+Create
+
+.gitignore
+
+Example
+
+node_modules/
+.env
+*.log
+dist/
+🔥 Most Common Daily Workflow (100% Interview + Office)
+git clone <repo-url>
+
+git checkout -b feature-login
+
+git status
+
+git add .
+
+git commit -m "Added login functionality"
+
+git push origin feature-login
+
+git checkout main
+
+git pull origin main
+
+git merge feature-login
+
+git push origin main
+⭐ Top 15 Commands (Must Know for Interviews)
+Command	Purpose
+git init	Initialize repository
+git clone	Download repository
+git status	Check changes
+git add .	Stage changes
+git commit -m "msg"	Save changes
+git push	Upload code
+git pull	Download latest code
+git fetch	Fetch changes without merging
+git branch	List branches
+git checkout -b branch	Create & switch branch
+git switch branch	Switch branch
+git merge branch	Merge branch
+git log --oneline	View commit history
+git stash	Temporarily save changes
+git remote -v	View remote repository
