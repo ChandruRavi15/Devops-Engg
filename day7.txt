@@ -1,0 +1,404 @@
+Linux Notes for DevOps Engineers
+1. Introduction to Linux
+What is Linux?
+
+Linux is an open-source operating system used to manage computers, servers, cloud infrastructure, and applications.
+
+Why Linux is Important?
+Free and Open Source
+Secure and Stable
+Highly Customizable
+Most cloud servers run Linux
+Supports Automation and Scripting
+Real-World Example
+
+Companies like:
+
+Netflix
+Amazon
+Google
+Uber
+
+run most of their servers on Linux.
+
+2. Commands and File System
+Linux File System Structure
+/
+├── home
+├── root
+├── etc
+├── var
+├── tmp
+├── usr
+├── boot
+Basic Commands
+pwd
+
+Displays the current directory.
+
+pwd
+
+Example:
+
+/home/ubuntu
+ls
+
+Lists files and directories.
+
+ls
+cd
+
+Changes directory.
+
+cd Documents
+Real-World Example
+
+A DevOps Engineer logs into an AWS server and navigates to log files:
+
+cd /var/log
+ls
+3. More Commands
+mkdir
+
+Creates a new directory.
+
+mkdir DevOps
+touch
+
+Creates a new file.
+
+touch notes.txt
+cp
+
+Copies a file.
+
+cp file1.txt backup.txt
+mv
+
+Moves or renames a file.
+
+mv old.txt new.txt
+rm
+
+Deletes a file.
+
+rm file.txt
+Real-World Example
+
+Before updating a configuration file, DevOps engineers create a backup:
+
+cp nginx.conf nginx.conf.bak
+4. Vim Editor
+What is Vim?
+
+Vim is a text editor used to create and modify files in Linux.
+
+Open a File
+vim app.conf
+Insert Mode
+
+Press:
+
+i
+
+Start typing.
+
+Save and Exit
+ESC
+:wq
+Exit Without Saving
+ESC
+:q!
+Real-World Example
+
+Editing a Jenkins configuration file:
+
+vim jenkins.conf
+5. File Types
+Regular File
+
+Example:
+
+notes.txt
+app.log
+Directory
+
+A folder.
+
+Example:
+
+Documents/
+Projects/
+Link File
+
+A shortcut to another file.
+
+ln -s file.txt shortcut.txt
+Device File
+
+Represents hardware devices.
+
+Example:
+
+/ dev/sda
+
+(Hard Disk)
+
+6. Filters
+
+Filters help extract useful information from large amounts of data.
+
+cat
+
+Displays file contents.
+
+cat file.txt
+grep
+
+Searches for specific text.
+
+grep ERROR app.log
+head
+
+Displays first 10 lines.
+
+head app.log
+tail
+
+Displays last 10 lines.
+
+tail app.log
+Real-World Example
+
+To find application errors:
+
+grep ERROR application.log
+7. Redirections
+>
+
+Redirects output to a file (overwrites existing content).
+
+ls > output.txt
+>>
+
+Appends output to a file.
+
+date >> output.txt
+Pipe (|)
+
+Sends output from one command to another.
+
+cat app.log | grep ERROR
+Real-World Example
+cat app.log | grep Exception
+
+Finds only exception messages from logs.
+
+8. Users and Groups
+
+Linux supports multiple users.
+
+Create User
+useradd john
+Set Password
+passwd john
+Create Group
+groupadd devops
+Add User to Group
+usermod -aG devops john
+Real-World Example
+
+A Jenkins service is usually run using a dedicated Jenkins user for security purposes.
+
+9. File Permissions
+View Permissions
+ls -l
+
+Example:
+
+-rwxr-xr-x
+Permission Types
+r = Read
+w = Write
+x = Execute
+Permission Categories
+Owner
+Group
+Others
+Change Permissions
+chmod 755 deploy.sh
+Common Permission Values
+Permission	Meaning
+777	Full Access
+755	Common for Scripts
+644	Common for Files
+Real-World Example
+
+Make a deployment script executable:
+
+chmod +x deploy.sh
+10. Sudo
+What is Sudo?
+
+Sudo allows a normal user to execute commands with administrator privileges.
+
+Example
+sudo apt update
+Real-World Example
+
+Installing Docker:
+
+sudo apt install docker.io
+11. Package Management
+
+Packages are software applications.
+
+Examples:
+
+Git
+Docker
+Jenkins
+Nginx
+Ubuntu
+
+Install software:
+
+sudo apt install git
+
+Update package list:
+
+sudo apt update
+Rocky Linux / CentOS
+
+Install software:
+
+sudo dnf install git
+
+or
+
+sudo yum install git
+12. Services
+What is a Service?
+
+A service is a background program that runs continuously.
+
+Examples:
+
+SSH
+Docker
+Jenkins
+Nginx
+Check Service Status
+systemctl status nginx
+Start Service
+systemctl start nginx
+Stop Service
+systemctl stop nginx
+Real-World Example
+
+If a website is not accessible:
+
+systemctl status nginx
+
+Check whether the web server is running.
+
+13. Processes
+What is a Process?
+
+A process is a running program.
+
+Examples:
+
+Chrome
+VS Code
+Docker
+Java Application
+View Processes
+ps -ef
+Live Monitoring
+top
+Kill a Process
+kill PID
+
+Example:
+
+kill 1234
+Real-World Example
+
+If a Java application hangs:
+
+kill -9 1234
+
+Terminate the process.
+
+14. Archiving
+Why Archiving?
+
+Used for backups and transferring files.
+
+Create Archive
+tar -cvf backup.tar project
+Extract Archive
+tar -xvf backup.tar
+Real-World Example
+
+Before deployment:
+
+tar -cvf app-backup.tar application
+
+Create a backup.
+
+15. Ubuntu Commands
+Update Package Repository
+sudo apt update
+Upgrade Installed Packages
+sudo apt upgrade
+Install Software
+sudo apt install nginx
+Remove Software
+sudo apt remove nginx
+Linux Learning Flow
+Linux
+ ↓
+Commands
+ ↓
+Files
+ ↓
+Vim Editor
+ ↓
+Users & Groups
+ ↓
+Permissions
+ ↓
+Sudo
+ ↓
+Package Management
+ ↓
+Services
+ ↓
+Processes
+ ↓
+Archiving
+ ↓
+Server Management
+Most Important Interview Topics
+
+✅ Linux Basics
+
+✅ Linux File System
+
+✅ Vim Editor
+
+✅ Users and Groups
+
+✅ File Permissions (755, 644, 777)
+
+✅ Sudo
+
+✅ Package Management (APT, YUM, DNF)
+
+✅ Services (systemctl)
+
+✅ Processes (ps, top, kill)
+
+✅ Archiving (tar)
